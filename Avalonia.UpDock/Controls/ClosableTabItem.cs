@@ -9,6 +9,7 @@ using Avalonia.Media;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using Layout = Avalonia.Layout;
 
 namespace Avalonia.UpDock.Controls;
 

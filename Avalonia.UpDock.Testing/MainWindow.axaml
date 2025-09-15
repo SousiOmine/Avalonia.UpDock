@@ -19,10 +19,11 @@
 	<DockPanel>
 		<Menu DockPanel.Dock="Top">
 			<MenuItem Header="File">
-
+				<MenuItem Header="Save Layout" Click="OnSaveLayoutClick"/>
+				<MenuItem Header="Load Layout" Click="OnLoadLayoutClick"/>
 			</MenuItem>
 		</Menu>
-		<up:DockSpacePanel>
+		<up:DockSpacePanel x:Name="DockRoot">
 			<up:RearrangeTabControl DockPanel.Dock="Bottom" Height="200">
 				<up:ClosableTabItem Header="Tab 5.1" HeaderTemplate="{DynamicResource TabTemplate}">
 					<StackPanel>

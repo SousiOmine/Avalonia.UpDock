@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reactive.Linq;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
@@ -30,6 +32,14 @@ internal class DockableTabWindow : Window, IDraggedOutTabHolder
     private readonly Button _minimizeBtn;
 
     private DragInfo? _dragInfo = null;
+
+    // Track open floating windows to enable serialization of floating layout
+    private static readonly List<DockableTabWindow> s_openWindows = new();
+    internal static IReadOnlyList<DockableTabWindow> GetOpenWindows(Window? owner = null)
+    {
+        if (owner == null) return s_openWindows.ToArray();
+        return s_openWindows.Where(w => w.Owner == owner).ToArray();
+    }
 
     public event EventHandler<PointerEventArgs>? Dragging;
     public event EventHandler<PointerEventArgs>? DragEnd;
@@ -160,6 +170,8 @@ internal class DockableTabWindow : Window, IDraggedOutTabHolder
         _tabControl.LayoutUpdated += TabControl_LayoutUpdated;
         _tabControl.Padding = new Thickness(0);
         _minimizeBtn.Click += MinimizeBtn_Click;
+
+        s_openWindows.Add(this);
     }
 
     protected override void OnClosed(EventArgs e)
@@ -167,6 +179,7 @@ internal class DockableTabWindow : Window, IDraggedOutTabHolder
         base.OnClosed(e);
         _tabBarDragHandler.UnRegister();
         _minimizeBtn.Click -= MinimizeBtn_Click;
+        s_openWindows.Remove(this);
     }
 
     private class TabBarDragHandler
